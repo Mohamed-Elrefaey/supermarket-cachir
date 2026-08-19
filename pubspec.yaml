@@ -1,0 +1,81 @@
+name: pos_supermarket
+description: "Integrated Supermarket Management System (SuperPOS)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Routing
+  go_router: ^14.6.0
+
+  # Database
+  drift: ^2.22.0
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Models
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # Printing
+  esc_pos_utils: ^1.1.0
+  esc_pos_printer: ^4.1.0
+  image: ^3.3.0
+  pdf: ^3.8.0
+
+  # Charts
+  fl_chart: ^0.69.0
+
+  # Localization
+  intl: ^0.20.0
+
+  # Utilities
+  uuid: ^4.5.1
+  file_picker: ^8.1.6
+  excel: ^4.0.6
+  logger: ^2.5.0
+  crypto: ^3.0.3
+
+  # Win32 (single-instance mutex for the installer)
+  win32: ^5.5.0
+  ffi: ^2.1.0
+
+  # Barcode
+  flutter_barcode_listener: ^0.1.4
+  charset: ^2.0.1
+  barcode_widget: ^2.0.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  drift_dev: ^2.22.0
+  build_runner: ^2.4.13
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+  very_good_analysis: ^6.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/logo.png
+
+  fonts:
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
+          weight: 700
