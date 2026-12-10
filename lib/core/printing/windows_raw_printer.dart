@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 
+const bool _demoMode = bool.fromEnvironment('DEMO_MODE');
+
 /// DOC_INFO_1W — used by StartDocPrinterW to describe the print job.
 final class _DocInfo1W extends Struct {
   external Pointer<Utf16> pDocName;
@@ -18,6 +20,7 @@ final class _DocInfo1W extends Struct {
 /// caused the multi-second lag per receipt. Returns null on success, or an
 /// Arabic error string on failure.
 String? sendRawBytesToWindowsPrinter(String printerName, Uint8List bytes) {
+  if (_demoMode) return null;
   final winspool = DynamicLibrary.open('winspool.drv');
 
   final openPrinterW = winspool
