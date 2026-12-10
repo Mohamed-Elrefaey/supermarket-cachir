@@ -1,5 +1,7 @@
 # SuperPOS
 
+[Download the Windows demo](https://github.com/Mohamed-Elrefaey/supermarket-cachir/releases/download/v1.0-demo/SuperPOS-windows-demo.zip). It is a debug-signed sideload build with no printer support, and it needs no GitHub account.
+
 Supermarket point of sale and inventory system for Windows, built with Flutter. It runs on the shop machine with a local SQLite database and prints receipts on a thermal printer.
 
 ![logo](assets/logo.png)
