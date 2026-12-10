@@ -1,18 +1,65 @@
-# pos_supermarket
+# SuperPOS
 
-A new Flutter project.
+Supermarket point of sale and inventory system for Windows, built with Flutter. It runs on the shop machine with a local SQLite database and prints receipts on a thermal printer.
 
-## Getting Started
+![logo](assets/logo.png)
 
-This project is a starting point for a Flutter application.
+## What it does
 
-A few resources to get you started if this is your first Flutter project:
+- Point of sale with barcode input, held sales, discounts and multiple payment types
+- Product catalogue with categories, units, pricing and barcode labels
+- Goods receipts from suppliers, with partial delivery and purchase costs
+- Stocktakes, stock transfers between locations, and expiry tracking
+- Suppliers, customers and shift handling with cash reconciliation
+- Reports and charts over sales, profit and stock movement
+- Excel export, database backup and restore
+- Arabic and English interface
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-"# supermarket-cachir" 
+| Layer | Technology |
+|---|---|
+| UI | Flutter (Windows desktop) with `flutter_localizations` |
+| State | Riverpod |
+| Database | Drift over SQLite |
+| Printing | `esc_pos_utils` / `esc_pos_printer`, `pdf` |
+| Barcode | `flutter_barcode_listener`, `barcode_widget` |
+| Charts | `fl_chart` |
+| Models | `freezed`, `json_serializable` |
+| Installer | Inno Setup, plus a Win32 named mutex so the installer can detect a running instance |
+
+## Project structure
+
+```
+lib/
+  core/      theme, settings, services, widgets, l10n
+  data/      Drift database, tables, DAOs, repositories, services
+  features/  pos, products, inventory, purchases, stocktake, transfers,
+             suppliers, shifts, reports, dashboard, settings
+pos_supermarket installer/   Inno Setup script, icon, built setup exe
+```
+
+## Run it
+
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run -d windows
+```
+
+## Build and install
+
+```bash
+flutter build windows --release
+```
+
+`pos_supermarket installer/VelocityPOS-Setup.iss` packages the release folder with Inno Setup. A built `MarketPOS-Setup-v1.0.0.exe` is already in `pos_supermarket installer/output/`, and `README_INSTALL.md` next to it covers the install steps.
+
+## Notes
+
+The app creates a named mutex at startup (`MarketPOSMutex`) so the installer blocks install and uninstall while the app is open. A backup of the database is taken on every startup and the last 7 are kept.
+
+## Author
+
+Built by [Mohamed Elrefaey](https://github.com/Mohamed-Elrefaey), Flutter developer.
+[LinkedIn](https://www.linkedin.com/in/mohamed-elrefaey-flutter/) · [Portfolio](https://mohamedelrefaey.surge.sh)
